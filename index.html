@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Marks Analyzer</title>
+  <style>
+    body { 
+        font-family: Arial, sans-serif; margin: 30px; background: #f9f9f9; 
+        text-align: center;
+        background-color: aliceblue;
+    }
+    h1 { 
+        color: #333; 
+    }
+    input, button { 
+        padding: 8px; margin: 5px; 
+        color: #1300bb;
+    }
+    #output { 
+        margin-top: 15px; font-weight: bold; 
+    }
+    table { 
+        border-collapse: collapse; margin-top: 10px; 
+    }
+    td, th { 
+        border: 1px solid #ccc; padding: 5px 10px; 
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Marks Analyzer</h1>
+  <p>Find the average mark of passing students (50%+).</p>
+<center>
+  <table>
+    <tr><th>Name</th><th>Mark</th></tr>
+    <tr><td>Alex</td><td>45</td></tr>
+    <tr><td>Julius</td><td>67</td></tr>
+    <tr><td>Cain</td><td>69</td></tr>
+    <tr><td>James</td><td>12</td></tr>
+    <tr><td>Eli</td><td>98</td></tr>
+  </table>
+</center>
+  <button onclick="analyze()">Find Average of Passing Students</button>
+
+  <p id="output"></p>
+
+  <script>
+
+    const students = [
+      { name: "Alex", mark: 45 },
+      { name: "Julius", mark: 67 },
+      { name: "Cain", mark: 69 },
+      { name: "James", mark: 12 },
+      { name: "Eli", mark: 98 }
+    ];
+
+    function analyze() {
+
+        const average = students
+        .filter(student => student.mark >= 50)
+        .map(student => student.mark)              
+        .reduce((sum, mark, _, arr) => sum + mark / arr.length, 0);
+
+      document.getElementById("output").textContent =
+        `Average of passing students: ${average.toFixed(2)}%`;
+    }
+  </script>
+</body>
+</html>
